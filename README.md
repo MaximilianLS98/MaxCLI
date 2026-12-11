@@ -39,6 +39,31 @@ max run --project app --dry-run test
 
 See [project configuration and environments](docs/PROJECTS.md).
 
+## Agent configuration
+
+Point MaxCLI at a Git repository that provides `install.sh`, `install.py`, and
+`sync.py` at its root. These commands run the scripts supplied by your repository,
+so select a source you trust. Git and `python3` must be on your `PATH`.
+
+```sh
+max agent-config clone https://github.com/OWNER/REPO.git
+max agent-config install --dry-run
+max agent-config install
+max agent-config update
+max agent-config status
+```
+
+If you already have a checkout, select it with `max agent-config use ~/path/to/checkout`.
+`clone` accepts an optional destination and defaults to `agent-config/` in the
+active MaxCLI configuration directory. Keep the checkout at a stable path so
+installed symlinks keep working.
+
+`max agent-config install --keep-local` keeps conflicting provider files and
+reports them without failing. `max agent-config sync` is an alias for `update`.
+`max agent-config update --enable` enables the repository's scheduled sync on
+macOS. The reference implementation fast-forwards a clean `main` from
+`origin/main` and refreshes provider links. [Reference scripts](https://github.com/MaximilianLS98/agent-config)
+
 ## Environment diagnostics
 
 ```sh

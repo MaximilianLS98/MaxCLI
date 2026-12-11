@@ -1,0 +1,1 @@
+Use `max agent-config` to clone or select your own compatible agent configuration repository, preview or install its rules and skills, and sync updates. On macOS, you can also enable the repository’s scheduled sync.
